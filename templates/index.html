@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missile Command - ZTNA Test Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 MISSILE COMMAND 🚀</h1>
+            <div class="info-bar">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="level">Level: <span id="level">1</span></div>
+                <div class="ammo">Ammo: <span id="ammo">30</span></div>
+            </div>
+        </header>
+
+        <div class="game-container">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div id="gameOver" class="game-over hidden">
+                <h2>GAME OVER</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <p>Level Reached: <span id="finalLevel">1</span></p>
+                <button id="restartBtn">Play Again</button>
+            </div>
+            <div id="instructions" class="instructions">
+                <h3>HOW TO PLAY</h3>
+                <ul>
+                    <li>Click anywhere to fire anti-missiles</li>
+                    <li>Destroy incoming missiles before they hit your cities</li>
+                    <li>Protect your 6 cities at the bottom</li>
+                    <li>Each city lost = -100 points</li>
+                    <li>Each missile destroyed = +10 points</li>
+                    <li>Survive waves to advance levels</li>
+                </ul>
+                <button id="startBtn">START GAME</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>ZTNA Test Application | Click to fire missiles | Protect your cities!</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
