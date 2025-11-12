@@ -1,1 +1,6 @@
 tmp
+__pycache__/
+*.pyc
+test_*.py
+test_*.html
+diagnose_issue.html

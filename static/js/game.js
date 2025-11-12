@@ -1,7 +1,7 @@
 // Missile Command Game Logic
 
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
+let canvas;
+let ctx;
 
 // Game state
 let gameState = {
@@ -538,10 +538,36 @@ canvas.addEventListener('click', (e) => {
     }
 });
 
-document.getElementById('startBtn').addEventListener('click', startGame);
-document.getElementById('restartBtn').addEventListener('click', startGame);
+// Initialize when DOM is ready
+document.addEventListener('DOMContentLoaded', () => {
+    // Get canvas and context
+    canvas = document.getElementById('gameCanvas');
+    if (!canvas) {
+        console.error('Canvas element not found! Game cannot initialize.');
+        return;
+    }
 
-// Initialize on load
-window.addEventListener('load', () => {
+    ctx = canvas.getContext('2d');
+    if (!ctx) {
+        console.error('Could not get 2D context from canvas!');
+        return;
+    }
+
+    // Setup event listeners
+    const startBtn = document.getElementById('startBtn');
+    const restartBtn = document.getElementById('restartBtn');
+
+    if (startBtn) {
+        startBtn.addEventListener('click', startGame);
+    } else {
+        console.error('Start button not found!');
+    }
+
+    if (restartBtn) {
+        restartBtn.addEventListener('click', startGame);
+    } else {
+        console.error('Restart button not found!');
+    }
+
     console.log('Missile Command loaded and ready!');
 });
