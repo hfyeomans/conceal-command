@@ -50,7 +50,7 @@ A Python-based web game application for testing Zero Trust Network Access (ZTNA)
 
 2. **Open your browser** and navigate to:
    ```
-   http://localhost:5000
+   http://localhost:6000
    ```
 
 3. **Start playing!** Click the "START GAME" button and defend your cities.
@@ -82,7 +82,7 @@ Defend your 6 cities from incoming enemy missiles by destroying them with your a
 You can customize the server using environment variables:
 
 ```bash
-# Change port (default: 5000)
+# Change port (default: 6000)
 PORT=8080 python app.py
 
 # Change host (default: 0.0.0.0)
@@ -98,12 +98,12 @@ PORT=8080 DEBUG=true python app.py
 ## ZTNA Testing Endpoints
 
 ### Main Game
-- **URL**: `http://localhost:5000/`
+- **URL**: `http://localhost:6000/`
 - **Method**: GET
 - **Response**: HTML game interface
 
 ### Health Check
-- **URL**: `http://localhost:5000/health`
+- **URL**: `http://localhost:6000/health`
 - **Method**: GET
 - **Response**: JSON status
   ```json
@@ -126,13 +126,13 @@ This application is ideal for testing ZTNA solutions:
 
 ```bash
 # Terminal 1
-PORT=5000 python app.py
+PORT=6000 python app.py
 
 # Terminal 2
-PORT=5001 python app.py
+PORT=6001 python app.py
 
 # Terminal 3
-PORT=5002 python app.py
+PORT=6002 python app.py
 ```
 
 ## Deployment Options
@@ -145,7 +145,7 @@ python app.py
 ### Production with Gunicorn
 ```bash
 pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 app:app
+gunicorn -w 4 -b 0.0.0.0:6000 app:app
 ```
 
 ### Docker (Optional)
@@ -156,14 +156,14 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
-EXPOSE 5000
+EXPOSE 6000
 CMD ["python", "app.py"]
 ```
 
 Build and run:
 ```bash
 docker build -t missile-command .
-docker run -p 5000:5000 missile-command
+docker run -p 6000:6000 missile-command
 ```
 
 ## File Structure
@@ -202,7 +202,7 @@ pip install -r requirements.txt
 HOST=0.0.0.0 python app.py
 
 # Check firewall settings
-# Allow port 5000 through your firewall
+# Allow port 6000 through your firewall
 ```
 
 ### Browser Compatibility
